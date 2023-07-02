@@ -15,7 +15,7 @@ import * as crc from '@stuyk/cross-resource-cache';
 
 crc.database.connect('mongodb://127.0.0.1:27017', 'mydatabase');
 
-crc.onReady(() => {
+crc.database.onReady(() => {
     alt.log('Initialized database access for all resources!');
 });
 ```
@@ -31,7 +31,7 @@ You **must** add a `crc.onReady` call to additional resources to give them acces
 import * as alt from 'alt-server';
 import * as crc from '@stuyk/cross-resource-cache';
 
-crc.onReady(() => {
+crc.database.onReady(() => {
     alt.log('I have database access in resource 2 now!');
 });
 ```
