@@ -1,6 +1,13 @@
-# Write Data
+# Read Data
 
-## Sync Based
+After applying a document to a player with `crc.data.sync` you can simply get values.
+
+```ts
+const result = await crc.data.getValue<string>(player, 'something');
+console.log(result);
+```
+
+# Write Data
 
 After applying a document to a player with `crc.data.sync` you can simply set values.
 
@@ -8,7 +15,9 @@ After applying a document to a player with `crc.data.sync` you can simply set va
 await crc.data.setValue(player, 'something', 'hello world!');
 ```
 
-### Example
+# Sync Example
+
+The example below shows adding banking functions after assigning a document with `crc.data.sync`,
 
 ```ts
 async function addBank(player: alt.Player, amount: number) {
@@ -35,7 +44,7 @@ async function subBank(player: alt.Player, amount: number) {
 }
 ```
 
-## Custom
+# Custom
 
 If you need custom collections, data, etc. then this section is for you.
 
