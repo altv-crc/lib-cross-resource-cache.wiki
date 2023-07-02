@@ -24,6 +24,8 @@ crc.data.sync(player, documentID, 'mytable');
 The example below shows how to login / register and also apply data synchronization for a single account.
 
 ```ts
+import * as crc from '@stuyk/cross-resource-cache';
+
 interface Account {
     _id?: string;
     username: string;
