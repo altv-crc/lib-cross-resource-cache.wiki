@@ -35,3 +35,7 @@ crc.database.onReady(() => {
     alt.log('I have database access in resource 2 now!');
 });
 ```
+
+## Infrastructure Expalanation
+
+<img src="https://github.com/altv-crc/lib-cross-resource-cache/assets/21284100/57be23b0-40fa-446d-8f63-98b961e37eec" width="800" />
