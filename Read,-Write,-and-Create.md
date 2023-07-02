@@ -8,6 +8,8 @@ After applying a document to a player with `crc.data.sync` you can simply set va
 await crc.data.setValue(player, 'something', 'hello world!');
 ```
 
+### Example
+
 ```ts
 async function addBank(player: alt.Player, amount: number) {
     amount = Math.abs(amount);
@@ -34,6 +36,51 @@ async function subBank(player: alt.Player, amount: number) {
 ```
 
 ## Custom
+
+If you need custom collections, data, etc. then this section is for you.
+
+### Create Data
+
+This shows you how to `create` a new document for some data.
+
+It always returns an `_id` which can be used to fetch the full document after creation.
+
+```ts
+interface Example {
+    _id?: string;
+    test?: string;
+}
+
+...
+
+// Creates the data with an initial value for 'test'
+// Returns the documentID which can be fetched or stored somewhere
+const documentID = await crc.database.create<Example>({ test: 'hi' }, 'mytable');
+```
+
+### Update Data
+
+This shows you how to `update` an existing document, if you have the `_id` of that document.
+
+```ts
+interface Example {
+    _id?: string;
+    test?: string;
+    newValue?: string;
+}
+
+...
+
+const someDocument = await crc.database.get<Example>({ _id: documentID }, 'mytable');
+if (!someDocument) {
+  throw new Error(`Document does not exist with id: ${documentID}`);
+}
+
+// Document will now have _id, test, and newValue
+await crc.database.update<Example>({ _id: someDocument._id, newValue: 'hi' });
+```
+
+### Example
 
 The example below shows how to create a collection called `account` which works with regular username / password based logins.
 
