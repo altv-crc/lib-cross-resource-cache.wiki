@@ -1,6 +1,6 @@
 # Read Data
 
-After applying a document to a player with `crc.data.sync` you can simply get values.
+After applying a document to a player with `crc.data.sync` you can get values.
 
 ```ts
 const result = await crc.data.getValue<string>(player, 'something');
@@ -9,7 +9,7 @@ console.log(result);
 
 # Write Data
 
-After applying a document to a player with `crc.data.sync` you can simply set values.
+After applying a document to a player with `crc.data.sync` you can set values.
 
 ```ts
 await crc.data.setValue(player, 'something', 'hello world!');
