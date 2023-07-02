@@ -5,6 +5,10 @@
 After applying a document to a player with `crc.data.sync` you can simply set values.
 
 ```ts
+await crc.data.setValue(player, 'something', 'hello world!');
+```
+
+```ts
 async function addBank(player: alt.Player, amount: number) {
     amount = Math.abs(amount);
 
